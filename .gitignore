@@ -1,0 +1,29 @@
+node_modules/
+.env
+.env.*
+*.log
+coverage/
+dist/
+tmp/
+build/
+payloads/github-archives/*.zip
+payloads/github-archives/*.zip.sha256
+payloads/github-archives/*.zip.tmp
+
+# Release packaging artefacts
+release/
+installer-gui/Output/
+
+# Validation runs leave large managed-environment payloads under named subdirs;
+# keep the helper *.ps1 scripts at the .validation/ root but ignore everything else.
+.validation/*/
+.validation/.tmp-*
+
+# Editor / debug leftovers
+.tmp-*
+.playwright-mcp/
+.opencode/
+
+# Git worktrees for isolated feature branches
+.worktree/
+.worktrees/

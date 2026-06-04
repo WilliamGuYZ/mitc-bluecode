@@ -1,0 +1,63 @@
+<h2>插件选择与风险信息重构（可视化草图）</h2>
+<p class="subtitle">目标：风险插件的勾选和风险说明放在同一块，减少上下跳读。</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">现状（问题）</div>
+    <div class="mockup-body">
+      <div class="label">顶部：插件多选</div>
+      <div class="options" data-multiselect>
+        <div class="option"><div class="letter">✓</div><div class="content"><h3>superpowers</h3><p>只显示名称</p></div></div>
+        <div class="option"><div class="letter">□</div><div class="content"><h3>opencode-mem</h3><p>只显示名称</p></div></div>
+      </div>
+      <div class="label" style="margin-top:12px;">底部：统一风险说明</div>
+      <div class="placeholder">风险信息与勾选区域相距较远，关联弱</div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">建议（推荐）</div>
+    <div class="mockup-body">
+      <div class="label">常规插件区（无风险）</div>
+      <div class="options" data-multiselect>
+        <div class="option"><div class="letter">✓</div><div class="content"><h3>superpowers</h3><p>保持现有多选方式</p></div></div>
+      </div>
+
+      <div class="label" style="margin-top:12px;">风险插件区（新增）</div>
+      <div class="options" data-multiselect>
+        <div class="option" data-choice="risk-a" onclick="toggleSelect(this)">
+          <div class="letter">!</div>
+          <div class="content">
+            <h3>opencode-damage-control</h3>
+            <p>风险等级：高；说明：会修改安全拦截行为</p>
+          </div>
+        </div>
+        <div class="option" data-choice="risk-b" onclick="toggleSelect(this)">
+          <div class="letter">!</div>
+          <div class="content">
+            <h3>bluecode-guard</h3>
+            <p>风险等级：中；说明：可能影响部分命令执行路径</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>请确认方案方向（单选）</h3>
+<div class="options">
+  <div class="option" data-choice="agree" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>同意：风险插件独立多选区</h3>
+      <p>按风险插件卡片承载勾选 + 风险信息</p>
+    </div>
+  </div>
+  <div class="option" data-choice="disagree" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>不同意：保留单区域</h3>
+      <p>仅优化单区域内的信息布局</p>
+    </div>
+  </div>
+</div>

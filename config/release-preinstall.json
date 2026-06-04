@@ -1,0 +1,112 @@
+{
+  "preinstallPlugins": [
+    {
+      "name": "opencode-dcp",
+      "defaultSelected": true,
+      "description": "OpenCode 上下文裁剪插件，通过压缩过时输出、去重重复调用、清除错误输出来优化 token 消耗。",
+      "risk": "",
+      "sourceUrl": "https://github.com/Tarquinen/opencode-dynamic-context-pruning",
+      "install": {
+        "type": "npm",
+        "package": "@tarquinen/opencode-dcp",
+        "spec": "@tarquinen/opencode-dcp",
+        "recipe": "opencode-dcp"
+      }
+    },
+    {
+      "name": "opencode-mem",
+      "defaultSelected": true,
+      "description": "OpenCode 持久记忆插件，用 SQLite + 向量索引保存项目/用户记忆，支持自动记忆抽取、记忆搜索、本地 Web UI（http://localhost:4747）。",
+      "risk": "",
+      "sourceUrl": "https://github.com/tickernelz/opencode-mem",
+      "install": {
+        "type": "npm",
+        "package": "opencode-mem",
+        "spec": "opencode-mem@2.11.12",
+        "version": "2.11.12",
+        "ignoreScripts": true,
+        "recipe": "opencode-mem"
+      },
+      "compatibility": {
+        "opencodePaths": true
+      }
+    },
+    {
+      "name": "opencode-mitc-guard",
+      "defaultSelected": false,
+      "description": "质效安全守护插件，集成damage-control + warden, 补充命令拦截、密钥检测、路径保护、脚本内容扫描、绕过检测、审计日志、Web 管理界面和中心化统计上报能力，内置 115 条命令模式、27 个保护路径。",
+      "risk": "",
+      "sourceUrl": "https://gitlab.vmic.xyz/webcloudadmin/bluecode-guard",
+      "install": {
+        "type": "npm",
+        "package": "mitc-bluecode-guard",
+        "spec": "mitc-bluecode-guard",
+        "registry": "https://npm.vmic.xyz/",
+        "retryCount": 5,
+        "retryDelayMs": 3000,
+        "recipe": "mitc-bluecode-guard"
+      }
+    },
+    {
+      "name": "superpowers",
+      "defaultSelected": false,
+      "description": "面向 Coding Agent 的工作流/技能框架，核心是 brainstorming、planning、TDD、subagent-driven development、code review、finishing 等一套强约束开发方法。",
+      "risk": "内置14个skill，固定增加 token 消耗",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "install": {
+        "type": "builtin",
+        "recipe": "superpowers"
+      }
+    },
+    {
+      "name": "oh-my-opencode",
+      "component": "oh-my-opencode",
+      "defaultSelected": false,
+      "description": "大型 OpenCode harness 插件，提供多模型编排、并行后台 Agent、Team Mode、LSP/AST 工具、内置 MCP、ultrawork 等增强能力。",
+      "risk": "显著增加 token 消耗，慎用！！！",
+      "sourceUrl": "https://github.com/code-yeongyu/oh-my-openagent",
+      "install": {
+        "type": "npm",
+        "package": "oh-my-opencode",
+        "spec": "oh-my-opencode",
+        "pluginEntry": "oh-my-opencode",
+        "legacyPluginEntries": [
+          "oh-my-openagent"
+        ],
+        "recipe": "oh-my-opencode"
+      }
+    }
+  ],
+  "preinstallSkills": [
+    {
+      "name": "bluecode-plugin-installation",
+      "defaultSelected": true,
+      "description": "BlueCode 插件安装辅助，提供插件/skill安装、配置和故障排查相关的操作指引。",
+      "sourceUrl": "https://mitc-skillhub.vmic.xyz/space/global/bluecode-plugin-installation",
+      "version": "1.2.0",
+      "size": "2.3 MB",
+      "category": "系统工具",
+      "recommended": true,
+      "tags": ["安装", "配置", "必备"],
+      "install": {
+        "type": "builtin",
+        "strategy": "skillhub-install"
+      }
+    },
+    {
+      "name": "mitc-skillhub",
+      "defaultSelected": false,
+      "description": "互联网测试中心 MITC SkillHub CLI Skill，提供企业 SkillHub 的技能检索、下载和管理能力。",
+      "sourceUrl": "https://mitc-skillhub.vmic.xyz/registry/skill.md",
+      "version": "2.1.3",
+      "size": "5.8 MB",
+      "category": "Skill 管理",
+      "recommended": true,
+      "tags": ["技能", "检索", "下载"],
+      "install": {
+        "type": "builtin",
+        "strategy": "fetch-skill-archive-url"
+      }
+    }
+  ]
+}

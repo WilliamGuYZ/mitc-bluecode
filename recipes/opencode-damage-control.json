@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "opencode-damage-control",
+  "kind": "plugin",
+  "purpose": "Install opencode-damage-control to block dangerous commands and protect sensitive paths.",
+  "installModes": ["online-install"],
+  "online": {
+    "configurePlugin": "opencode-damage-control@1.5.0",
+    "runtime": "bluecode-npm"
+  },
+  "payload": {
+    "required": false,
+    "description": "opencode-damage-control is installed from npm. Payload is optional cache only."
+  },
+  "compatibility": {
+    "requiresLaunchEnvironment": true
+  },
+  "verification": [
+    "mitc-bluecode debug config shows opencode-damage-control@1.5.0",
+    "BlueCode starts without plugin contract errors"
+  ]
+}

@@ -1,0 +1,36 @@
+# 默认：让 git 自动判定文本/二进制，并按 core.autocrlf 决定 working tree 行尾
+* text=auto
+
+# Unix-only 文件强制 LF：CRLF 会让 Mac/Linux 的 kernel/解释器报错
+# 历史踩坑：v1.4.4 之前 mitc-bluecode-mac-install-*.sh 被 Windows checkout 转 CRLF，
+# Mac 用户 `sh` 执行时 shebang 解析 `#!/usr/bin/env sh\r`，kernel 找不到 `sh\r` 解释器。
+# 详见 installer-gui/PITFALLS.md #3。
+*.sh       text eol=lf
+*.sb       text eol=lf
+*.py       text eol=lf
+# npm bin 脚本带 shebang，Unix 上当可执行文件跑
+bin/*.mjs  text eol=lf
+
+# Windows-only 文件强制 CRLF：Inno Setup / CMD / PowerShell 在 LF 下行为不一致
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
+*.iss      text eol=crlf
+
+# 二进制白名单：禁止任何行尾转换 / 文本 diff
+*.exe      binary
+*.dll      binary
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.ico      binary
+*.icns     binary
+*.zip      binary
+*.gz       binary
+*.tgz      binary
+*.pdf      binary
+*.woff     binary
+*.woff2    binary
+*.ttf      binary
+*.otf      binary

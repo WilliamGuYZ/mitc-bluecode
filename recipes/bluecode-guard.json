@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "bluecode-guard",
+  "kind": "plugin",
+  "purpose": "Install bluecode-guard as an additional BlueCode safety plugin.",
+  "installModes": ["online-install"],
+  "online": {
+    "configurePlugin": "bluecode-guard",
+    "runtime": "bluecode-npm",
+    "registry": "https://npm.vmic.xyz/"
+  },
+  "payload": {
+    "required": false,
+    "description": "bluecode-guard is installed from the internal npm registry. Installation may retry when the registry rate-limits requests."
+  },
+  "compatibility": {
+    "requiresLaunchEnvironment": true
+  },
+  "verification": [
+    "mitc-bluecode debug config shows bluecode-guard",
+    "BlueCode starts without plugin contract errors"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "name": "superpowers",
+  "kind": "plugin",
+  "purpose": "Install the Superpowers plugin, which exposes and installs a collection of agent skills.",
+  "installModes": ["bundled-payload", "online-install"],
+  "online": {
+    "configurePlugin": "superpowers",
+    "runtime": "bluecode-bun",
+    "postInstall": [
+      {
+        "type": "verify-skills-discovered",
+        "description": "After BlueCode starts, confirm Superpowers-provided skills appear in BlueCode skill discovery."
+      }
+    ]
+  },
+  "payload": {
+    "required": true,
+    "path": "payloads/github-archives/superpowers-main.zip",
+    "description": "Superpowers is bundled during release packaging from the official GitHub archive. Install uses this payload first and only falls back to online download if the payload is unavailable or invalid."
+  },
+  "verification": [
+    "bluecode-launch debug config shows the superpowers plugin",
+    "BlueCode skill discovery lists Superpowers skills"
+  ]
+}

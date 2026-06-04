@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "name": "superpowers",
+      "kind": "plugin",
+      "component": "superpowers",
+      "defaultSelected": true,
+      "source": {
+        "type": "github-archive",
+        "repo": "obra/superpowers",
+        "ref": "main",
+        "archiveUrl": "https://github.com/obra/superpowers/archive/refs/heads/main.zip",
+        "payloadRel": "payloads/github-archives/superpowers-main.zip",
+        "installSubdir": "globalPluginDir/superpowers",
+        "pluginEntryRel": ".opencode/plugins/superpowers.js",
+        "expectedFiles": [
+          ".opencode/plugins/superpowers.js",
+          "package.json",
+          "skills/using-superpowers/SKILL.md",
+          "skills/writing-skills/SKILL.md",
+          "skills/test-driven-development/SKILL.md"
+        ]
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "github-archive-plugin"
+      },
+      "recipe": "superpowers",
+      "effects": {
+        "installsSkills": true
+      }
+    },
+    {
+      "name": "bluecode-plugin-installation",
+      "kind": "skill",
+      "component": "bluecode-plugin-installation",
+      "defaultSelected": true,
+      "source": {
+        "type": "skillhub",
+        "query": "bluecode-plugin-installation",
+        "slug": "bluecode-plugin-installation"
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "skillhub-install"
+      }
+    },
+    {
+      "name": "omo",
+      "kind": "plugin",
+      "component": "omo",
+      "defaultSelected": true,
+      "source": {
+        "type": "npm",
+        "package": "oh-my-opencode",
+        "spec": "oh-my-opencode",
+        "pluginEntry": "oh-my-opencode",
+        "legacyPluginEntries": [
+          "oh-my-openagent"
+        ]
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "bluecode-npm-plugin"
+      },
+      "recipe": "omo"
+    },
+    {
+      "name": "opencode-mem",
+      "kind": "plugin",
+      "component": "opencode-mem",
+      "defaultSelected": true,
+      "source": {
+        "type": "npm",
+        "package": "opencode-mem",
+        "spec": "opencode-mem@2.11.12",
+        "version": "2.11.12"
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "bluecode-npm-plugin",
+        "ignoreScripts": true
+      },
+      "recipe": "opencode-mem",
+      "compatibility": {
+        "opencodePaths": true
+      }
+    },
+    {
+      "name": "opencode-agent-memory",
+      "kind": "plugin",
+      "component": "opencode-agent-memory",
+      "defaultSelected": true,
+      "source": {
+        "type": "npm",
+        "package": "opencode-agent-memory",
+        "spec": "opencode-agent-memory"
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "bluecode-npm-plugin"
+      },
+      "recipe": "opencode-agent-memory",
+      "compatibility": {
+        "opencodePaths": true
+      }
+    },
+    {
+      "name": "opencode-damage-control",
+      "kind": "plugin",
+      "component": "opencode-damage-control",
+      "defaultSelected": true,
+      "source": {
+        "type": "npm",
+        "package": "opencode-damage-control",
+        "spec": "opencode-damage-control@1.5.0",
+        "version": "1.5.0"
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "bluecode-npm-plugin"
+      },
+      "recipe": "opencode-damage-control"
+    },
+    {
+      "name": "bluecode-guard",
+      "kind": "plugin",
+      "component": "bluecode-guard",
+      "defaultSelected": true,
+      "source": {
+        "type": "npm",
+        "package": "bluecode-guard",
+        "spec": "bluecode-guard",
+        "registry": "https://npm.vmic.xyz/"
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "bluecode-npm-plugin",
+        "retryCount": 5,
+        "retryDelayMs": 3000
+      },
+      "recipe": "bluecode-guard"
+    },
+    {
+      "name": "mitc-skillhub",
+      "kind": "skill",
+      "component": "mitc-skillhub",
+      "defaultSelected": true,
+      "source": {
+        "type": "url",
+        "url": "https://mitc-skillhub.vmic.xyz/registry/mitc-skillhub-cli.zip",
+        "expectedSkillName": "mitc-skillhub-cli",
+        "legacySkillNames": [
+          "mitc-skillhub-cli-registry"
+        ]
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "fetch-skill-archive-url"
+      }
+    },
+    {
+      "name": "hyhub-flow-cli",
+      "kind": "skill",
+      "component": "hyhub-flow-cli",
+      "defaultSelected": true,
+      "source": {
+        "type": "skillhub",
+        "query": "hyhub-flow-cli",
+        "slug": "hyhub-flow-cli"
+      },
+      "install": {
+        "scope": "global",
+        "strategy": "skillhub-install"
+      }
+    }
+  ]
+}

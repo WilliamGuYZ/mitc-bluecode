@@ -1,0 +1,45 @@
+{
+  "name": "@vivo/bluecode-launch",
+  "version": "1.5.11",
+  "description": "BlueCode environment bootstrapper for managed plugins, skills, dependencies, and OpenCode compatibility.",
+  "type": "module",
+  "bin": {
+    "mitc-bluecode-env": "./bin/mitc-bluecode-env.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "registry/",
+    "docs/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "doctor": "node ./bin/mitc-bluecode-env.mjs doctor",
+    "init:dry-run": "node ./bin/mitc-bluecode-env.mjs init --dry-run",
+    "build:exe": "scripts\\build-exe.cmd",
+    "build:setup": "installer-gui\\build.cmd",
+    "build:zip": "scripts\\pack-release.cmd",
+    "build:all": "scripts\\build-all.cmd"
+  },
+  "pkg": {
+    "assets": [
+      "package.json",
+      "build/registry/**/*",
+      "registry/**/*",
+      "recipes/**/*",
+      "payloads/**/*"
+    ]
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.19.0"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.4.3",
+    "adm-zip": "^0.5.17",
+    "undici": "^6.25.0"
+  }
+}

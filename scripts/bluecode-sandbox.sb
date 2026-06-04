@@ -1,0 +1,80 @@
+;; ---------------------------------------------------------------------------
+;; mitc-bluecode macOS sandbox profile
+;;
+;; Mode: SAFETY-NET (default-allow + targeted deny).
+;;
+;; Goal: even if `opencode-damage-control` is not loaded or is bypassed at the
+;; application layer, the user's credentials, shell rcfiles, and system dirs
+;; cannot be written from within the BlueCode TUI process tree.
+;;
+;; This profile is INTENTIONALLY permissive about reads, exec, fork, and
+;; network so that BlueCode and its many helper processes (bash, git, node,
+;; bun, npm install, curl, ...) keep working. It only adds defense in depth
+;; against destructive WRITES to well-known sensitive paths.
+;;
+;; This profile is consulted by default from the macOS mitc-bluecode launcher.
+;; Users can opt out for troubleshooting with BLUECODE_SANDBOX=off.
+;; The launcher passes:
+;;   -D HOME=$HOME          user home
+;;   -D DATA_ROOT=...       <dataRoot>
+;;   -D CONFIG_DIR=...      <configDir>
+;;   -D CACHE_DIR=...       <xdgCacheHome>
+;;
+;; SBPL is undocumented but widely used (Safari, Mail, MAS).
+;; If a deny here breaks legitimate BlueCode usage, the user can opt out via
+;; BLUECODE_SANDBOX=off and report the deny via `log stream --predicate ...`.
+;; ---------------------------------------------------------------------------
+
+(version 1)
+(allow default)
+
+;; ---- Credential directories (write deny) ----
+;; Mirrors the zeroAccess list in opencode-damage-control's patterns.js,
+;; but enforced at the kernel layer regardless of plugin state.
+(deny file-write*
+  (subpath (string-append (param "HOME") "/.ssh"))
+  (subpath (string-append (param "HOME") "/.aws"))
+  (subpath (string-append (param "HOME") "/.gnupg"))
+  (subpath (string-append (param "HOME") "/.config/gcloud"))
+  (subpath (string-append (param "HOME") "/.azure"))
+  (subpath (string-append (param "HOME") "/.kube"))
+  (subpath (string-append (param "HOME") "/.docker"))
+  (subpath (string-append (param "HOME") "/Library/Keychains")))
+
+;; ---- Credential files (single-file write deny) ----
+(deny file-write*
+  (literal (string-append (param "HOME") "/.netrc"))
+  (literal (string-append (param "HOME") "/.npmrc"))
+  (literal (string-append (param "HOME") "/.pypirc"))
+  (literal (string-append (param "HOME") "/.git-credentials")))
+
+;; ---- Shell rc + history (write deny) ----
+;; readOnly in damage-control. We only stop writes; reading is fine.
+(deny file-write*
+  (literal (string-append (param "HOME") "/.bashrc"))
+  (literal (string-append (param "HOME") "/.zshrc"))
+  (literal (string-append (param "HOME") "/.profile"))
+  (literal (string-append (param "HOME") "/.bash_profile"))
+  (literal (string-append (param "HOME") "/.bash_history"))
+  (literal (string-append (param "HOME") "/.zsh_history"))
+  (literal (string-append (param "HOME") "/.node_repl_history")))
+
+;; ---- System directories (write deny) ----
+;; SIP enforces most of these already; this is defense in depth for non-SIP
+;; paths like /usr/local/bin (Homebrew prefix on Intel Macs, also where
+;; mitc-bluecode installs its launcher symlinks via mac_install.sh / sudo).
+;;
+;; The BlueCode TUI itself never needs to write here. Symlink management is
+;; performed by mac_install.sh and `mitc-bluecode-env uninstall`, both of
+;; which run OUTSIDE this sandbox (admin launcher is unwrapped).
+(deny file-write*
+  (subpath "/etc")
+  (subpath "/usr/bin")
+  (subpath "/usr/sbin")
+  (subpath "/usr/local/bin")
+  (subpath "/usr/local/sbin")
+  (subpath "/bin")
+  (subpath "/sbin")
+  (subpath "/System")
+  (subpath "/Library/LaunchAgents")
+  (subpath "/Library/LaunchDaemons"))

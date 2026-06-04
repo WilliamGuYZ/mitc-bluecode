@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "opencode-dcp",
+  "kind": "plugin",
+  "purpose": "Install opencode-dynamic-context-pruning to optimize token usage by pruning obsolete tool outputs.",
+  "installModes": ["online-install"],
+  "online": {
+    "configurePlugin": "@tarquinen/opencode-dcp",
+    "runtime": "bluecode-npm"
+  },
+  "payload": {
+    "required": false,
+    "description": "opencode-dcp is installed from npm. Payload is optional cache only."
+  },
+  "compatibility": {
+    "requiresLaunchEnvironment": true
+  },
+  "verification": [
+    "mitc-bluecode debug config shows @tarquinen/opencode-dcp entry",
+    "BlueCode starts without plugin contract errors"
+  ]
+}

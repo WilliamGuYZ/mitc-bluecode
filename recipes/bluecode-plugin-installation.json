@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "bluecode-plugin-installation",
+  "kind": "skill",
+  "purpose": "Provide general BlueCode plugin installation guidance without coupling to this distribution package.",
+  "installModes": ["bundled-payload"],
+  "payload": {
+    "required": true,
+    "paths": [
+      "payload/skills/bluecode-plugin-installation"
+    ]
+  },
+  "constraints": [
+    "The skill must remain generic and must not mention env.exe, manifest, payload internals, or the G-drive distribution layout.",
+    "It may document the equivalent launch environment: XDG_CONFIG_HOME and OPENCODE_CONFIG_DIR.",
+    "It must not define ~/.config/opencode as a second BlueCode primary config root."
+  ],
+  "verification": [
+    "SKILL.md frontmatter name is bluecode-plugin-installation",
+    "The skill folder name matches the frontmatter name",
+    "The skill is discoverable under ~/.config/bluecode/skills/bluecode-plugin-installation"
+  ]
+}

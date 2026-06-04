@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "name": "opencode-agent-memory",
+  "kind": "plugin",
+  "purpose": "Install opencode-agent-memory with BlueCode config-root compatibility.",
+  "installModes": ["online-install"],
+  "online": {
+    "configurePlugin": "opencode-agent-memory",
+    "runtime": "bluecode-bun",
+    "configFiles": [
+      "%USERPROFILE%/.config/bluecode/agent-memory.json"
+    ]
+  },
+  "payload": {
+    "required": false,
+    "description": "opencode-agent-memory is installed from its official plugin source. Payload is optional cache only."
+  },
+  "compatibility": {
+    "requiresLaunchEnvironment": true,
+    "environment": {
+      "XDG_CONFIG_HOME": "%USERPROFILE%/.config",
+      "OPENCODE_CONFIG_DIR": "%USERPROFILE%/.config/bluecode"
+    },
+    "hardcodedPathFallback": "opencode-subdir-junctions"
+  },
+  "verification": [
+    "bluecode-launch debug config shows opencode-agent-memory",
+    "memory config file is visible under the BlueCode config root",
+    "agent memory commands or hooks are visible after BlueCode restart"
+  ]
+}

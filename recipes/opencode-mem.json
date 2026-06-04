@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "name": "opencode-mem",
+  "kind": "plugin",
+  "purpose": "Install opencode-mem with Windows and BlueCode runtime compatibility.",
+  "installModes": ["online-install"],
+  "online": {
+    "configurePlugin": "opencode-mem",
+    "runtime": "bluecode-bun",
+    "dependencyInstall": {
+      "manager": "bun",
+      "ignoreScripts": true,
+      "package": "opencode-mem"
+    },
+    "patches": [
+      {
+        "name": "sharp-esm-stub",
+        "required": true,
+        "targets": [
+          "node_modules/sharp",
+          "node_modules/@xenova/transformers/node_modules/sharp"
+        ]
+      }
+    ]
+  },
+  "payload": {
+    "required": false,
+    "description": "opencode-mem is installed from its official plugin source. Payload is optional cache only; online install must still apply the sharp ESM stub patch when needed."
+  },
+  "compatibility": {
+    "hardcodedPaths": {
+      "note": "opencode-mem reads os.homedir() unconditionally and ignores XDG_CONFIG_HOME / OPENCODE_CONFIG_DIR / BLUECODE_CONFIG_DIR. The mitc-bluecode-env distribution package therefore does NOT manage these paths; users / agents must edit them in place. See bluecode-plugin-installation skill, '硬编码插件路径（关键）' section.",
+      "configFiles": [
+        "~/.config/opencode/opencode-mem.jsonc",
+        "~/.config/opencode/opencode-mem.json"
+      ],
+      "dataRoot": "~/.opencode-mem",
+      "managed": false
+    }
+  },
+  "verification": [
+    "mitc-bluecode debug config shows opencode-mem entry",
+    "If user customised the port, ~/.config/opencode/opencode-mem.jsonc reflects it",
+    "First run creates ~/.opencode-mem/data/",
+    "opencode-mem log shows a BlueCode-started session"
+  ]
+}
